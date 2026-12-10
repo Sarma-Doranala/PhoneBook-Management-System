@@ -1,30 +1,25 @@
-# PhoneBook Management System
+# Phone Book Management System
 
-A menu-driven Contact Management System developed using **C Programming**. The application uses a **Singly Linked List** for dynamic contact management and **File Handling** for persistent data storage.
+A menu-driven contact manager written in **C**. It stores contacts in a singly linked list and uses a text file for persistence between runs.
 
 ## Features
 
-- **Create Contacts:** Add new contacts with multiple phone numbers and email addresses.
-- **Search Contacts:** Find contacts using available contact details.
-- **Edit Contacts:** Update existing contact information.
-- **Delete Contacts:** Remove contacts from the phonebook.
-- **Duplicate Detection:** Handle duplicate contact entries.
-- **Display Contacts:** View saved contact information.
-- **Data Persistence:** Store and retrieve contact details using file handling.
+- Create contacts with a name, up to five phone numbers, and optional email and address.
+- Search, edit, delete, and display contacts.
+- Check for duplicate contact names and phone numbers.
+- Load and save contact records using file handling and `database.txt`.
 
-## Technologies Used
+## Concepts demonstrated
 
-- C Programming
-- Singly Linked List
-- Structures
-- Dynamic Memory Allocation
-- File Handling
+- Structures, pointers, and singly linked lists
+- Dynamic memory allocation (`malloc` / `free`)
+- String handling and modular C programming
+- File handling for persistent storage
 
-## Project Structure
+## Project structure
 
 ```text
 PhoneBook-Management-System/
-│
 ├── contact.h
 ├── main.c
 ├── create1.c
@@ -35,34 +30,45 @@ PhoneBook-Management-System/
 ├── find.c
 ├── print.c
 ├── save.c
-├── database.txt
-├── Makefile
 └── README.md
 ```
 
-## Compilation and Execution
+`database.txt` is used at runtime in the program's working directory.
 
-Compile the project using the provided Makefile:
+## Requirements
+
+- GCC or another C11-compatible compiler
+- Terminal or command prompt
+
+## Build and run
 
 ```bash
-make
-```
-
-Run the generated executable (if its name is `phonebook`):
-
-```bash
+git clone https://github.com/Sarma-Doranala/PhoneBook-Management-System.git
+cd PhoneBook-Management-System
+gcc -std=c11 -Wall -Wextra main.c create1.c delete.c duplicate.c edit.c file_handler.c find.c print.c save.c -o phonebook
 ./phonebook
 ```
 
-## Concepts Implemented
+On Windows, run `phonebook.exe` after compiling with MinGW.
 
-- Singly Linked List Operations
-- Dynamic Memory Management
-- Structures and Pointers
-- Modular Programming
-- File Operations
+## Menu options
+
+| Option | Operation |
+| --- | --- |
+| `C` | Create a contact |
+| `P` | Print contacts |
+| `D` | Delete a contact |
+| `F` | Find a contact |
+| `E` | Edit a contact |
+| `S` | Save contacts |
+| `Q` | Quit |
+
+Options are accepted in uppercase or lowercase.
+
+## Notes and possible improvements
+
+This is a command-line learning project that stores records in a plain-text file. Potential improvements include safer bounded input, stronger handling of spaces and special characters in stored fields, automated tests, and clearer file-I/O error reporting.
 
 ## Author
 
-**Doranala Sathwik Sarma**
-
+Doranala Sathwik Sarma
